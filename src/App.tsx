@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent, type ChangeEvent } from "react";
 import {
   categories,
+  categoryLabels,
   daysUntil,
-  formatDate,
   isReminder,
   load,
   save,
@@ -101,7 +101,7 @@ export default function App() {
       .then(setList)
       .catch(() =>
         setMessage(
-          "Não consegui ler seus eventos. Feche e abra o app de novo.",
+          "Couldn't load your events. Close the app and open it again.",
         ),
       );
     navigator.storage?.persist?.();
@@ -122,7 +122,7 @@ export default function App() {
       return true;
     } catch {
       setMessage(
-        "Não foi possível salvar. Verifique o espaço livre no iPhone.",
+        "Couldn't save. Check the free space on your iPhone.",
       );
       return false;
     }
@@ -151,7 +151,7 @@ export default function App() {
       const merged = new Map([...list, ...data].map((e) => [e.id, e]));
       await commit([...merged.values()]);
     } catch {
-      setMessage("Esse arquivo não é um backup válido do app.");
+      setMessage("That file isn't a valid backup from this app.");
     }
     input.value = "";
   }
@@ -176,16 +176,16 @@ export default function App() {
     return (
       <main className="menu">
         <h1>
-          <Cut key={draft.id} text={draft.id ? "editar" : "novo"} />
+          <Cut key={draft.id} text={draft.id ? "edit" : "new"} />
         </h1>
         {message && <p role="alert">{message}</p>}
         <form onSubmit={submit}>
           <label>
-            Título
+            Title
             <input required value={draft.title} onChange={set("title")} />
           </label>
           <label>
-            Data
+            Date
             <input
               required
               type="date"
@@ -194,39 +194,41 @@ export default function App() {
             />
           </label>
           <label>
-            Hora (opcional)
+            Time (optional)
             <input type="time" value={draft.time} onChange={set("time")} />
           </label>
           <label>
-            Categoria
+            Category
             <select value={draft.category} onChange={set("category")}>
               {categories.map((c) => (
-                <option key={c}>{c}</option>
+                <option key={c} value={c}>
+                  {categoryLabels[c]}
+                </option>
               ))}
             </select>
           </label>
           <label>
-            Observação
+            Note
             <textarea rows={3} value={draft.note} onChange={set("note")} />
           </label>
-          <button className="primary">Salvar evento</button>
+          <button className="primary">Save event</button>
           {draft.id && (
             <>
               <button
                 type="button"
                 onClick={() =>
-                  shareFile("evento.ics", toICS(draft), "text/calendar")
+                  shareFile("event.ics", toICS(draft), "text/calendar")
                 }
               >
-                Adicionar ao Calendário
+                Add to Calendar
               </button>
               <button type="button" className="danger" onClick={remove}>
-                Excluir evento
+                Delete event
               </button>
             </>
           )}
           <button type="button" onClick={() => setDraft(null)}>
-            Voltar
+            Back
           </button>
         </form>
       </main>
@@ -257,12 +259,12 @@ export default function App() {
         <Cut text="coming up" />
       </h2>
       {list && !coming.length && (
-        <p>Nada marcado. Toque em “Novo evento” para adicionar.</p>
+        <p>Nothing scheduled. Tap “New event” to add one.</p>
       )}
       {coming.map(row)}
       {past.length > 0 && (
         <button onClick={() => setShowPast(!showPast)}>
-          {showPast ? "Ocultar" : "Ver"} eventos passados
+          {showPast ? "Hide" : "Show"} past events
         </button>
       )}
       {showPast && past.map(row)}
@@ -271,16 +273,16 @@ export default function App() {
           <button
             onClick={() =>
               shareFile(
-                "lembretes-backup.json",
+                "reminders-backup.json",
                 JSON.stringify(list),
                 "application/json",
               )
             }
           >
-            Exportar backup
+            Export backup
           </button>
           <label className="file">
-            Importar backup
+            Import backup
             <input
               type="file"
               accept=".json,application/json"
@@ -291,7 +293,7 @@ export default function App() {
       )}
       {list && (
         <button className="primary add" onClick={() => setDraft(blank())}>
-          Novo evento
+          New event
         </button>
       )}
     </main>

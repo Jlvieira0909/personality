@@ -1,6 +1,10 @@
 export type Category = 'Evento' | 'Consulta' | 'Aniversário' | 'Prazo'
 export const categories: Category[] = ['Evento', 'Consulta', 'Aniversário', 'Prazo']
 
+export const categoryLabels: Record<Category, string> = {
+  Evento: 'Event', Consulta: 'Appointment', 'Aniversário': 'Birthday', Prazo: 'Deadline',
+}
+
 export interface Reminder {
   id: string
   title: string
@@ -45,7 +49,7 @@ export function daysUntil(date: string): number {
 }
 
 export function formatDate(e: Reminder): string {
-  const text = new Date(`${e.date}T12:00`).toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })
+  const text = new Date(`${e.date}T12:00`).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })
   return e.time ? `${text}, ${e.time}` : text
 }
 
@@ -72,8 +76,8 @@ export function toICS(e: Reminder): string {
   const day = e.date.replace(/-/g, '')
   const start = e.time ? `DTSTART:${day}T${e.time.replace(':', '')}00` : `DTSTART;VALUE=DATE:${day}`
   const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//lembretes//PT', 'BEGIN:VEVENT',
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//reminders//EN', 'BEGIN:VEVENT',
     `UID:${e.id}`, `DTSTAMP:${stamp}`, start, `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(e.note)}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Lembrete', `TRIGGER:${e.time ? '-PT2H' : '-PT15H'}`, 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Reminder', `TRIGGER:${e.time ? '-PT2H' : '-PT15H'}`, 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
 }

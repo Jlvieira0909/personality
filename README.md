@@ -1,16 +1,15 @@
-# Lembretes
+# Reminders
 
-## Rodar no computador
+## Run locally
     npm install
     npm run dev
 
-## Publicar (GitHub Pages ou Vercel)
-    npm run build
-Publique a pasta `dist`. Na Vercel, basta importar o repositório (preset Vite).
+## Deploy
+Push to GitHub and Vercel publishes it automatically.
 
-## Instalar no iPhone
-1. Abra o link publicado no Safari.
-2. Compartilhar > Adicionar à Tela de Início.
-3. Cadastre os eventos sempre pelo ícone instalado.
+## Install on iPhone
+1. Open the published link in Safari.
+2. Share > Add to Home Screen.
+3. Always add events from the installed icon.
 
-Exporte um backup de vez em quando.
+Export a backup every now and then.

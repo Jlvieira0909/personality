@@ -33,3 +33,7 @@ header li strong { font-size:32px; }
 header li span { font-size:10px; }
 header li.now { transform:rotate(4deg) scale(1.25); z-index:1; }
 header li.weekend { color:#e60012; }
+
+header { height:250px; justify-content:flex-start; gap:36px; padding-top:10px; }
+header h1 { margin:0; }
+main:not(.menu) h2 { margin-top:4px; }
